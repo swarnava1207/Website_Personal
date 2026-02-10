@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile</title>
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --accent-color: #2563eb; /* Professional Blue */
+            --accent-hover: #1d4ed8;
+            --border-color: #e5e7eb;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #111827;
+            --text-color: #f3f4f6;
+            --card-bg: #1f2937;
+            --accent-color: #60a5fa;
+            --accent-hover: #3b82f6;
+            --border-color: #374151;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background 0.3s, color 0.3s; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.5px; }
+        .theme-toggle {
+            cursor: pointer;
+            background: none;
+            border: 2px solid var(--border-color);
+            padding: 0.5rem;
+            border-radius: 50%;
+            color: var(--text-color);
+            font-size: 1.2rem;
+        }
+        .theme-toggle:hover { background-color: var(--card-bg); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 4px solid var(--card-bg);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .hero .role { color: var(--accent-color); font-weight: 600; font-size: 1.2rem; margin-bottom: 1.5rem; }
+        .hero p { max-width: 600px; margin: 0 auto 2rem auto; color: var(--text-color); opacity: 0.9; }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .btn:hover { background-color: var(--accent-hover); }
+
+        /* --- SECTIONS --- */
+        section { margin-bottom: 4rem; }
+        h2 { font-size: 1.75rem; margin-bottom: 1.5rem; border-left: 4px solid var(--accent-color); padding-left: 1rem; }
+
+        /* --- GRID LAYOUTS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
+        .card h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+        .card span { font-size: 0.875rem; color: var(--accent-color); display: block; margin-bottom: 0.5rem; }
+
+        /* --- SKILLS TAGS --- */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .skill-tag {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; font-size: 0.9rem; opacity: 0.7; margin-top: 4rem; padding-bottom: 2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Swarnava Chakraborty</div>
+            <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌙</button>
+        </header>
+
+        <section class="hero">
+            <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-img">
+            <h1>Swarnava Chakraborty</h1>
+            <div class="role">Student at Indian Institute of Science</div>
+            <p>
+                I am currently studying Bachelor of Technology  at Indian Institute of Science, Bangalore. 
+              My research interests lie mainly in Algebraic fields of mathematics, formalization of mathematics, and solving partial differential equations using Finite-Element Methods.
+            </p>
+            <a href="mailto:swarnavac@iisc.ac.in" class="btn">Get in Touch</a>
+        </section>
+
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Project Title 1</h3>
+                    <span>HTML / CSS / JS</span>
+                    <p>A short description of the project. What problem did it solve? What technologies did you use?</p>
+                </div>
+                <div class="card">
+                    <h3>Project Title 2</h3>
+                    <span>Python / React</span>
+                    <p>Description of your second project. Highlight a key achievement or metric here.</p>
+                </div>
+                <div class="card">
+                    <h3>Project Title 3</h3>
+                    <span>Design / UI/UX</span>
+                    <p>Description of your third project. Maybe link to a case study or live demo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <div class="skill-tag">HTML5</div>
+                <div class="skill-tag">CSS3</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">Project Management</div>
+                <div class="skill-tag">Public Speaking</div>
+                </div>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <div class="grid" style="grid-template-columns: 1fr;"> <div class="card">
+                    <h3>Job Title</h3>
+                    <span>Company Name | 2023 - Present</span>
+                    <p>• Accomplishment one.<br>• Accomplishment two.<br>• Led a team of X people.</p>
+                </div>
+                <div class="card">
+                    <h3>Previous Job Title</h3>
+                    <span>Company Name | 2020 - 2023</span>
+                    <p>• Accomplishment one.<br>• Accomplishment two.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Your Name. Hosted on GitHub Pages.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple Dark/Light Mode Toggle
+        const themeBtn = document.getElementById('theme-btn');
+        const html = document.documentElement;
+
+        // Check for saved user preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+            themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+            localStorage.setItem('theme', newTheme);
+        });
+    </script>
+</body>
+</html>
