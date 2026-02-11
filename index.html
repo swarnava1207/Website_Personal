@@ -3,220 +3,499 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Profile</title>
+    <title>Swarnava | IISc</title>
     <style>
-        /* --- CSS VARIABLES & THEME --- */
+        /* --- COPILOT THEME VARIABLES --- */
         :root {
-            --bg-color: #f8f9fa;
-            --text-color: #333;
-            --card-bg: #ffffff;
-            --accent-color: #2563eb; /* Professional Blue */
-            --accent-hover: #1d4ed8;
-            --border-color: #e5e7eb;
+            --bg-color: #040d21;           
+            --card-bg: #161b22;            
+            --card-border: #30363d;        
+            --text-primary: #ffffff;
+            --text-secondary: #8b949e;
+            --accent-purple: #a371f7;      
+            --accent-blue: #58a6ff;        
+            --glow-gradient: linear-gradient(135deg, rgba(163, 113, 247, 0.1), rgba(88, 166, 255, 0.05));
         }
 
-        [data-theme="dark"] {
-            --bg-color: #111827;
-            --text-color: #f3f4f6;
-            --card-bg: #1f2937;
-            --accent-color: #60a5fa;
-            --accent-hover: #3b82f6;
-            --border-color: #374151;
-        }
-
-        /* --- GLOBAL STYLES --- */
-        * { box-sizing: border-box; margin: 0; padding: 0; transition: background 0.3s, color 0.3s; }
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-        }
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-
-        /* --- LAYOUT --- */
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* --- HEADER & NAV --- */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .logo { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.5px; }
-        .theme-toggle {
-            cursor: pointer;
-            background: none;
-            border: 2px solid var(--border-color);
-            padding: 0.5rem;
-            border-radius: 50%;
-            color: var(--text-color);
-            font-size: 1.2rem;
-        }
-        .theme-toggle:hover { background-color: var(--card-bg); }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            text-align: center;
-            padding: 3rem 0;
-        }
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 1.5rem;
-            border: 4px solid var(--card-bg);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-        .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        .hero .role { color: var(--accent-color); font-weight: 600; font-size: 1.2rem; margin-bottom: 1.5rem; }
-        .hero p { max-width: 600px; margin: 0 auto 2rem auto; color: var(--text-color); opacity: 0.9; }
+        /* --- RESET & BODY --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         
-        .btn {
-            display: inline-block;
-            background-color: var(--accent-color);
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND IMAGE & OVERLAY --- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('bg_website.png') no-repeat center center;
+            background-size: cover;
+            z-index: -2;
+            opacity: 0.9; 
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(4, 13, 33, 0.85);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            z-index: 1; 
+        }
+
+        /* --- HEADER --- */
+        header { 
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            text-align: left;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+        }
+        
+        .avatar {
+            width: 180px; 
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-purple);
+            box-shadow: 0 0 35px rgba(163, 113, 247, 0.4); 
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .header-content { flex-grow: 1; }
+
+        h1 { font-size: 3.5rem; background: linear-gradient(90deg, #fff, #a371f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; line-height: 1.1; }
+        h2 { font-size: 1.4rem; color: var(--accent-blue); font-weight: 500; margin-bottom: 1.5rem; }
+        
+        .bio-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 1.5rem; }
+            .avatar { width: 150px; height: 150px; }
+        }
+
+        /* --- TABS NAVIGATION --- */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: rgba(22, 27, 34, 0.6);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 3rem;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+        .tab-btn.active {
+            background-color: var(--accent-purple);
             color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(163, 113, 247, 0.4);
         }
-        .btn:hover { background-color: var(--accent-hover); }
 
-        /* --- SECTIONS --- */
-        section { margin-bottom: 4rem; }
-        h2 { font-size: 1.75rem; margin-bottom: 1.5rem; border-left: 4px solid var(--accent-color); padding-left: 1rem; }
+        /* --- VERTICAL STACK --- */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
-        /* --- GRID LAYOUTS --- */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
         }
-        .card {
+
+        /* --- PLATE DESIGN --- */
+        .plate {
             background-color: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+            transform-origin: center center;
         }
-        .card h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
-        .card span { font-size: 0.875rem; color: var(--accent-color); display: block; margin-bottom: 0.5rem; }
 
-        /* --- SKILLS TAGS --- */
-        .skills-container { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .skill-tag {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 0.5rem 1rem;
+        .plate.is-visible { opacity: 1; transform: translateY(0); }
+
+        .plate.is-visible:hover {
+            transform: translateY(-10px) scale(1.02) !important;
+            border-color: var(--accent-purple);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+
+        .plate::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--glow-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .plate:hover::before { opacity: 1; } 
+
+        .plate-content { position: relative; z-index: 1; } 
+
+        .plate h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary); letter-spacing: -0.5px; }
+        .plate p { color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem; margin-bottom: 1.5rem; }
+
+        /* Links inside descriptions */
+        .plate p a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--accent-blue);
+            transition: border-bottom 0.2s;
+        }
+        .plate p a:hover { border-bottom-style: solid; }
+
+        /* Tags */
+        .tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+        .tag {
+            font-size: 0.8rem;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.05);
+            font-weight: 500;
         }
 
-        /* --- FOOTER --- */
-        footer { text-align: center; font-size: 0.9rem; opacity: 0.7; margin-top: 4rem; padding-bottom: 2rem; }
+        /* Bottom GitHub Link on Plates */
+        .plate-github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(48, 54, 61, 0.5);
+            width: 100%;
+            transition: color 0.2s;
+        }
+        .plate-github-link:hover { color: var(--text-primary); }
+        .plate-github-link svg { fill: currentColor; }
+
+        /* CV Timeline */
+        .timeline-item { border-left: 2px solid var(--card-border); padding-left: 1.8rem; margin-bottom: 2.5rem; position: relative; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::after {
+            content: ''; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px;
+            border-radius: 50%; background: var(--accent-purple); box-shadow: 0 0 12px var(--accent-purple);
+        }
+        .date { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-blue); margin-bottom: 0.5rem; display: block; font-weight: 600; }
+        .timeline-item h4 { font-size: 1.2rem; margin-bottom: 0.4rem; color: #fff; }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            margin-top: 5rem;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            width: 100%;
+        }
+        .contact-section h3 { margin-bottom: 1.5rem; font-size: 1.5rem; color: var(--text-primary); }
+        
+        .social-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        
+        .social-btn {
+            display: flex; align-items: center; gap: 10px;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            color: var(--text-primary); padding: 0.8rem 1.5rem; border-radius: 8px;
+            text-decoration: none; font-weight: 600; transition: all 0.2s ease;
+        }
+        .social-btn:hover {
+            border-color: var(--accent-blue); transform: translateY(-3px);
+            background: rgba(88, 166, 255, 0.1); color: var(--accent-blue);
+        }
+
     </style>
 </head>
 <body>
 
     <div class="container">
+        
         <header>
-            <div class="logo">Swarnava Chakraborty</div>
-            <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌙</button>
+            <img src="https://github.com/identicons/swarnava1207.png" alt="Profile" class="avatar">
+            <div class="header-content">
+                <h1>Swarnava Chakraborty</h1>
+                <h2>B.Tech Mathematics and Computing | IISc</h2>
+                <p class="bio-text">
+                    I am a mathematics enthusiast and researcher. My work sits at the intersection of abstract algebra, formal verification, and numerical analysis. I enjoy turning complex mathematical problems into code.
+                </p>
+            </div>
         </header>
 
-        <section class="hero">
-            <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-img">
-            <h1>Swarnava Chakraborty</h1>
-            <div class="role">Student at Indian Institute of Science</div>
-            <p>
-                I am currently studying Bachelor of Technology  at Indian Institute of Science, Bangalore. 
-              My research interests lie mainly in Algebraic fields of mathematics, formalization of mathematics, and solving partial differential equations using Finite-Element Methods.
-            </p>
-            <a href="mailto:swarnavac@iisc.ac.in" class="btn">Get in Touch</a>
-        </section>
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="showTab('cv')">CV</button>
+            <button class="tab-btn" onclick="showTab('research')">Research</button>
+            <button class="tab-btn" onclick="showTab('projects')">Projects</button>
+            <button class="tab-btn" onclick="showTab('achievements')">Achievements</button>
+            <button class="tab-btn" onclick="showTab('hobbies')">Hobbies</button>
+        </div>
 
-        <section id="projects">
-            <h2>Featured Projects</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>Project Title 1</h3>
-                    <span>HTML / CSS / JS</span>
-                    <p>A short description of the project. What problem did it solve? What technologies did you use?</p>
-                </div>
-                <div class="card">
-                    <h3>Project Title 2</h3>
-                    <span>Python / React</span>
-                    <p>Description of your second project. Highlight a key achievement or metric here.</p>
-                </div>
-                <div class="card">
-                    <h3>Project Title 3</h3>
-                    <span>Design / UI/UX</span>
-                    <p>Description of your third project. Maybe link to a case study or live demo.</p>
+        <div id="cv" class="tab-content active">
+            <div class="stack">
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3 style="border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; margin-bottom: 2rem;">Education</h3>
+                        <div class="timeline-item">
+                            <span class="date">2023 - Present</span>
+                            <h4>Bachelor of Technology</h4>
+                            <p>Indian Institute of Science, Bangalore. Majoring in Mathematics and Computing.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="date">2021 - 2023</span>
+                            <h4>Higher Secondary Education</h4>
+                            <p>Focus on advanced mathematics and sciences.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section id="skills">
-            <h2>Skills</h2>
-            <div class="skills-container">
-                <div class="skill-tag">HTML5</div>
-                <div class="skill-tag">CSS3</div>
-                <div class="skill-tag">JavaScript</div>
-                <div class="skill-tag">Python</div>
-                <div class="skill-tag">Project Management</div>
-                <div class="skill-tag">Public Speaking</div>
+        <div id="research" class="tab-content">
+            <div class="stack">
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>LeanAide</h3>
+                        <p>
+                            This project focuses on the development of an AutoFormalization tool in Lean 4, aimed at translating informal mathematical statements into formal proofs. The tool leverages natural language processing and Lean metaprogramming to assist mathematicians in formalizing their work, thereby enhancing the accessibility and rigor of mathematical research. Check out <a href="https://github.com/swarnava1207/LeanAide" target="_blank">LeanAide</a> for more.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Lean 4</span>
+                            <span class="tag">Mathematics</span>
+                        </div>
+                        <a href="https://github.com/swarnava1207/LeanAide" target="_blank" class="plate-github-link">
+                            <svg height="16" width="16" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                            View Source
+                        </a>
+                    </div>
                 </div>
-        </section>
-
-        <section id="experience">
-            <h2>Experience</h2>
-            <div class="grid" style="grid-template-columns: 1fr;"> <div class="card">
-                    <h3>Job Title</h3>
-                    <span>Company Name | 2023 - Present</span>
-                    <p>• Accomplishment one.<br>• Accomplishment two.<br>• Led a team of X people.</p>
-                </div>
-                <div class="card">
-                    <h3>Previous Job Title</h3>
-                    <span>Company Name | 2020 - 2023</span>
-                    <p>• Accomplishment one.<br>• Accomplishment two.</p>
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>Finite Element Methods</h3>
+                        <p>Solving Partial Differential Equations (PDEs) in 2D using the Finite Element Method (FEM). Implemented custom solvers, mesh generation techniques, and numerical integration methods.</p>
+                        <div class="tags">
+                            <span class="tag">Finite Elements</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Numerical Analysis</span>
+                        </div>
+                        <a href="https://github.com/swarnava1207/FEM-Solver" target="_blank" class="plate-github-link">
+                            <svg height="16" width="16" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                            View Source
+                        </a>
+                    </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <footer>
-            <p>&copy; 2025 Your Name. Hosted on GitHub Pages.</p>
-        </footer>
+        <div id="projects" class="tab-content">
+            <div class="stack">
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>Finite Element Method (FEM) P1 Solver</h3>
+                        <p>Developed a custom P1 solver in Python to compute solutions for Partial Differential Equations. The project required deep integration of numerical methods and custom triangular mesh processing.</p>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Numerical Analysis</span>
+                            <span class="tag">PDEs</span>
+                        </div>
+                        <a href="https://github.com/swarnava1207/FEM-P1-Solver" target="_blank" class="plate-github-link">
+                            <svg height="16" width="16" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                            View Source
+                        </a>
+                    </div>
+                </div>
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>Ocean Carbon Mass Balance Box Model</h3>
+                        <p>Engineered a GEOCARB-style box model using Python to simulate the mass balance of carbon across the world's oceans. Includes rigorous sensitivity analyses to test model boundaries.</p>
+                        <div class="tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Sensitivity Analysis</span>
+                            <span class="tag">Scientific Computing</span>
+                        </div>
+                        <a href="https://github.com/swarnava1207/carbon-cycle-model" target="_blank" class="plate-github-link">
+                            <svg height="16" width="16" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                            View Source
+                        </a>
+                    </div>
+                </div>
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>Bacterial Colony PyTorch CNN</h3>
+                        <p>Architected a Convolutional Neural Network (CNN) using PyTorch designed to automate the counting of bacterial colonies from laboratory image datasets.</p>
+                        <div class="tags">
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">Computer Vision</span>
+                        </div>
+                        <a href="https://github.com/swarnava1207/bacterial-colony-counter" target="_blank" class="plate-github-link">
+                            <svg height="16" width="16" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                            View Source
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="achievements" class="tab-content">
+            <div class="stack">
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>KVPY Fellow (SA Stream)</h3>
+                        <p>Awarded the prestigious Kishore Vaigyanik Protsahan Yojana fellowship by the Department of Science and Technology, Government of India, for aptitude in scientific research.</p>
+                        <div class="tags">
+                            <span class="tag">National Scholarship</span>
+                            <span class="tag">Govt of India</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>JEE Advanced 2023</h3>
+                        <p>Secured admission to IISc Bangalore by achieving a top rank in the Joint Entrance Examination (Advanced) among 1.5 million candidates.</p>
+                        <div class="tags">
+                            <span class="tag">All India Rank</span>
+                            <span class="tag">Competitive Exam</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>Regional Mathematics Olympiad</h3>
+                        <p>Qualified for the Regional Mathematics Olympiad (RMO), demonstrating advanced problem-solving skills in geometry, number theory, and combinatorics.</p>
+                        <div class="tags">
+                            <span class="tag">Mathematics</span>
+                            <span class="tag">Olympiad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="hobbies" class="tab-content">
+            <div class="stack">
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>Chess</h3>
+                        <p>Enthusiastic player with a deep appreciation for positional advantages, pattern recognition, and endgame theory.</p>
+                    </div>
+                </div>
+                <div class="plate">
+                    <div class="plate-content">
+                        <h3>Reading</h3>
+                        <p>Avid reader of science fiction and historical biographies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h3>Get in Touch</h3>
+            <div class="social-links">
+                <a href="https://github.com/swarnava1207" target="_blank" class="social-btn">
+                    <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    GitHub
+                </a>
+                <a href="#" target="_blank" class="social-btn">
+                    <svg height="20" width="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></path></svg>
+                    LinkedIn
+                </a>
+                <a href="#" target="_blank" class="social-btn">
+                    <svg height="20" width="20" viewBox="0 0 512 512" fill="currentColor"><path d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.62-26.57-76.91-84.67-76.91zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.8V162.22h29.8v206.54zm-14.9-231.87a19.29 19.29 0 1 1 19.3-19.29 19.29 19.29 0 0 1-19.3 19.29zM300 369.8h-81.54V162.22h80.54c87.49 0 114.71 59.87 114.71 103.79s-26.23 103.79-113.71 103.79z"/></svg>
+                    ORCID
+                </a>
+            </div>
+        </div>
+
     </div>
 
     <script>
-        // Simple Dark/Light Mode Toggle
-        const themeBtn = document.getElementById('theme-btn');
-        const html = document.documentElement;
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1 
+        };
 
-        // Check for saved user preference
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            html.setAttribute('data-theme', savedTheme);
-            themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        const scrollObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        function showTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            const targetTab = document.getElementById(tabId);
+            targetTab.classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            const plates = targetTab.querySelectorAll('.plate');
+            plates.forEach(plate => {
+                plate.classList.remove('is-visible');
+                scrollObserver.observe(plate);
+            });
         }
 
-        themeBtn.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            html.setAttribute('data-theme', newTheme);
-            themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
-            localStorage.setItem('theme', newTheme);
+        document.addEventListener('DOMContentLoaded', () => {
+            const activePlates = document.querySelectorAll('.tab-content.active .plate');
+            activePlates.forEach(plate => scrollObserver.observe(plate));
         });
     </script>
+
 </body>
 </html>
